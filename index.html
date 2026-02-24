@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIC | The Science of the Perfect Swing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --bg: #0a0a0f;
+            --surface: #161620;
+            --elevated: #1e1e2e;
+            --accent: #c8ff2e;
+            --accent-dim: rgba(200,255,46,0.15);
+            --text: #f0f0f5;
+            --muted: #8888a0;
+            --border: #2a2a3a;
+            --amber: #ffb347;
+            --red: #ff4d6a;
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+            --radius: 12px;
+        }
+
+        /* ========== RESET ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+        h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 700; letter-spacing: -0.03em; }
+        h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; }
+        h3 { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .overline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        p { color: var(--muted); }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ========== LAYOUT ========== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md); }
+        section { padding: var(--space-xl) 0; }
+
+        /* ========== NAV ========== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.25rem 0;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700; font-size: 1.3rem; letter-spacing: 0.1em;
+            color: var(--text);
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: var(--space-md); list-style: none; }
+        .nav-links a {
+            font-size: 0.85rem; font-weight: 500; color: var(--muted);
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-toggle {
+            display: none; background: none; border: none; cursor: pointer;
+            width: 28px; height: 20px; position: relative;
+        }
+        .nav-toggle span {
+            display: block; width: 100%; height: 2px; background: var(--text);
+            position: absolute; left: 0; transition: 0.3s;
+        }
+        .nav-toggle span:nth-child(1) { top: 0; }
+        .nav-toggle span:nth-child(2) { top: 9px; }
+        .nav-toggle span:nth-child(3) { top: 18px; }
+
+        /* ========== HERO ========== */
+        #hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            align-items: center;
+            width: 100%;
+        }
+        .hero-text { position: relative; z-index: 2; }
+        .hero-text h1 { margin-bottom: var(--space-sm); color: var(--text); }
+        .hero-text h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--accent), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text > p {
+            font-size: 1.15rem;
+            max-width: 480px;
+            margin-bottom: var(--space-md);
+        }
+        .hero-ctas { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+        .btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600; font-size: 0.9rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            letter-spacing: 0.03em;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .btn-primary:hover { box-shadow: 0 0 30px rgba(200,255,46,0.3); transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        .hero-visual {
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 500px;
+        }
+        .hero-visual svg { width: 100%; max-width: 500px; }
+
+        .swing-arc { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawArc 2.5s ease-out 0.5s forwards; }
+        .swing-arc-2 { stroke-dasharray: 500; stroke-dashoffset: 500; animation: drawArc 2s ease-out 1s forwards; }
+        .swing-arc-3 { stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawArc 1.5s ease-out 1.4s forwards; }
+        @keyframes drawArc { to { stroke-dashoffset: 0; } }
+
+        .ball-dot { opacity: 0; animation: popIn 0.4s ease-out 2.8s forwards; }
+        @keyframes popIn { to { opacity: 1; } }
+
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(200,255,46,0.06) 0%, transparent 70%);
+            top: 50%; right: -10%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* ========== STATS STRIP ========== */
+        #stats {
+            padding: var(--space-lg) 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            text-align: center;
+        }
+        .stat-item { position: relative; }
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute; right: 0; top: 10%; height: 80%;
+            width: 1px; background: var(--border);
+        }
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 600;
+            color: var(--accent);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: var(--space-xs);
+        }
+
+        /* ========== SECTION HEADERS ========== */
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto var(--space-lg);
+        }
+        .section-header h2 { margin-bottom: var(--space-sm); color: var(--text); }
+        .section-header p { font-size: 1.05rem; }
+
+        /* ========== SWING ANATOMY ========== */
+        #anatomy { position: relative; }
+        .anatomy-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px 1fr;
+            gap: var(--space-md);
+            align-items: center;
+        }
+        .anatomy-left, .anatomy-right {
+            display: flex; flex-direction: column; gap: var(--space-md);
+        }
+        .anatomy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .anatomy-card:hover, .anatomy-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-dim);
+        }
+        .anatomy-card h3 { color: var(--text); margin-bottom: 0.4rem; font-size: 1rem; }
+        .anatomy-card p { font-size: 0.9rem; line-height: 1.6; }
+        .anatomy-card .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .anatomy-figure { display: flex; justify-content: center; }
+        .anatomy-figure svg { width: 100%; max-width: 300px; }
+
+        .figure-part { transition: all 0.3s; }
+        .figure-part.highlight { filter: drop-shadow(0 0 8px var(--accent)); }
+
+        /* ========== PHASES ========== */
+        #phases { overflow: hidden; }
+        .phases-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: var(--space-md);
+            padding: 0 var(--space-md) var(--space-md);
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .phases-scroll::-webkit-scrollbar { display: none; }
+
+        .phase-panel {
+            flex: 0 0 min(80vw, 700px);
+            scroll-snap-align: start;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-lg) var(--space-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .phase-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(5rem, 10vw, 8rem);
+            font-weight: 700;
+            color: var(--border);
+            position: absolute;
+            top: -0.5rem; right: 1rem;
+            line-height: 1;
+        }
+        .phase-panel .overline { position: relative; z-index: 1; }
+        .phase-panel h3 {
+            font-size: clamp(1.4rem, 2vw, 1.8rem);
+            color: var(--text);
+            margin-bottom: var(--space-sm);
+            position: relative; z-index: 1;
+        }
+        .phase-visual {
+            margin: var(--space-md) 0;
+            display: flex; justify-content: center;
+        }
+        .phase-visual svg { width: 200px; height: 200px; }
+        .phase-points {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 0.6rem;
+            position: relative; z-index: 1;
+        }
+        .phase-points li {
+            font-size: 0.95rem; color: var(--muted);
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        .phase-points li::before {
+            content: '';
+            position: absolute; left: 0; top: 0.55rem;
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .phase-metric {
+            margin-top: var(--space-md);
+            background: var(--accent-dim);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .phase-metric .metric-label {
+            font-size: 0.75rem; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.1em;
+        }
+        .phase-metric .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600; color: var(--accent);
+        }
+
+        .phases-progress {
+            height: 3px;
+            background: var(--border);
+            margin: var(--space-md) var(--space-md) 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .phases-progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 25%;
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        /* ========== FAULTS ========== */
+        #faults { background: var(--surface); }
+        .faults-stack { display: flex; flex-direction: column; gap: var(--space-md); }
+        .fault-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .fault-side, .fix-side { padding: var(--space-md); }
+        .fault-side {
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+        .fault-tag, .fix-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: var(--space-sm);
+        }
+        .fault-tag { color: var(--red); background: rgba(255,77,106,0.1); }
+        .fix-tag { color: var(--accent); background: var(--accent-dim); }
+        .fault-side h3, .fix-side h3 { color: var(--text); margin-bottom: 0.5rem; }
+        .fault-side p, .fix-side p { font-size: 0.9rem; }
+
+        .fault-visual {
+            margin-top: var(--space-sm);
+            display: flex; justify-content: center;
+        }
+        .fault-visual svg { width: 160px; height: 80px; }
+
+        /* ========== DRILLS ========== */
+        .drills-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: var(--space-sm);
+            padding: 0 var(--space-md) var(--space-md);
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .drills-scroll::-webkit-scrollbar { display: none; }
+
+        .drill-card {
+            flex: 0 0 min(85vw, 320px);
+            scroll-snap-align: start;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .drill-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--amber));
+        }
+        .drill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .drill-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem; color: var(--accent);
+            margin-bottom: var(--space-sm);
+        }
+        .drill-card h3 { color: var(--text); margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .drill-card p { font-size: 0.9rem; line-height: 1.6; margin-bottom: var(--space-sm); }
+        .drill-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: auto; padding-top: var(--space-sm);
+            border-top: 1px solid var(--border);
+        }
+        .drill-difficulty { display: flex; gap: 4px; }
+        .diamond {
+            width: 8px; height: 8px;
+            background: var(--border);
+            transform: rotate(45deg);
+            transition: background 0.3s;
+        }
+        .diamond.filled { background: var(--accent); }
+        .drill-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem; color: var(--muted);
+        }
+        .drill-tags { display: flex; gap: 0.4rem; margin-bottom: var(--space-sm); flex-wrap: wrap; }
+        .drill-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ========== INSIGHTS ========== */
+        #insights {
+            background: var(--surface);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-wrapper { position: relative; min-height: 200px; margin-bottom: var(--space-lg); }
+        .quote-mark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 8rem; font-weight: 700;
+            color: var(--accent);
+            opacity: 0.15;
+            line-height: 1;
+            position: absolute;
+            top: -2rem; left: 50%;
+            transform: translateX(-50%);
+        }
+        .quote-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 400;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            padding-top: var(--space-lg);
+            transition: opacity 0.5s ease;
+        }
+        .quote-attribution {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: var(--space-sm);
+            transition: opacity 0.5s ease;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            text-align: left;
+        }
+        .tip-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+        .tip-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: var(--accent-dim);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: var(--space-sm);
+        }
+        .tip-icon svg { width: 24px; height: 24px; }
+        .tip-card h3 { color: var(--text); margin-bottom: 0.4rem; font-size: 1rem; }
+        .tip-card p { font-size: 0.9rem; }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: var(--space-lg) 0 var(--space-md);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700; font-size: 1.1rem;
+            letter-spacing: 0.1em; color: var(--text);
+            margin-bottom: var(--space-xs);
+        }
+        .footer-tagline { font-size: 0.85rem; color: var(--muted); margin-bottom: var(--space-sm); }
+        .footer-copy { font-size: 0.75rem; color: var(--border); }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal:nth-child(2) { transition-delay: 0.08s; }
+        .reveal:nth-child(3) { transition-delay: 0.16s; }
+        .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text > p { margin-left: auto; margin-right: auto; }
+            .hero-ctas { justify-content: center; }
+            .hero-visual { min-height: 350px; }
+            .anatomy-layout { grid-template-columns: 1fr; }
+            .anatomy-figure { order: -1; }
+            .anatomy-left, .anatomy-right {
+                flex-direction: row; flex-wrap: wrap;
+            }
+            .anatomy-card { flex: 1 1 45%; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(10,10,15,0.95);
+                backdrop-filter: blur(16px);
+                padding: var(--space-sm) var(--space-md);
+                gap: var(--space-sm);
+                border-bottom: 1px solid var(--border);
+            }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+            .stat-item:nth-child(2)::after { display: none; }
+            .fault-row { grid-template-columns: 1fr; }
+            .fault-side { border-right: none; border-bottom: 1px solid var(--border); }
+            section { padding: var(--space-lg) 0; }
+            .hero-visual { min-height: 280px; }
+            .anatomy-card { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav>
+        <div class="container">
+            <a href="#" class="nav-logo">KINETIC<span>.</span></a>
+            <button class="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#anatomy">Anatomy</a></li>
+                <li><a href="#phases">Phases</a></li>
+                <li><a href="#faults">Faults</a></li>
+                <li><a href="#drills">Drills</a></li>
+                <li><a href="#insights">Insights</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <span class="overline">Master the Mechanics</span>
+                    <h1>The Science of the <em>Perfect Swing</em></h1>
+                    <p>Break down every phase, understand the biomechanics, and build a repeatable swing grounded in science — not guesswork.</p>
+                    <div class="hero-ctas">
+                        <a href="#anatomy" class="btn btn-primary">Start Learning</a>
+                        <a href="#phases" class="btn btn-outline">Explore Phases</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#c8ff2e"/>
+                                <stop offset="100%" stop-color="#ffb347"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Swing arc paths -->
+                        <path class="swing-arc" d="M380,420 Q420,250 350,100 Q300,10 200,50" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <path class="swing-arc-2" d="M360,420 Q400,260 340,120 Q295,35 210,70" fill="none" stroke="url(#arcGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                        <path class="swing-arc-3" d="M400,420 Q435,240 360,85 Q310,-5 190,35" fill="none" stroke="url(#arcGrad)" stroke-width="1" stroke-linecap="round" opacity="0.2"/>
+                        <!-- Golfer stick figure at impact -->
+                        <g opacity="0.6">
+                            <!-- Head -->
+                            <circle cx="270" cy="200" r="14" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                            <!-- Spine -->
+                            <line x1="270" y1="214" x2="280" y2="310" stroke="#f0f0f5" stroke-width="1.5"/>
+                            <!-- Lead arm -->
+                            <polyline points="255,240 300,280 370,400" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                            <!-- Trail arm -->
+                            <polyline points="290,240 320,280 370,400" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                            <!-- Lead leg -->
+                            <polyline points="280,310 260,370 250,430" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                            <!-- Trail leg -->
+                            <polyline points="280,310 310,370 320,430" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                            <!-- Club shaft -->
+                            <line x1="370" y1="400" x2="380" y2="420" stroke="#f0f0f5" stroke-width="2"/>
+                        </g>
+                        <!-- Ball -->
+                        <circle class="ball-dot" cx="380" cy="425" r="6" fill="#c8ff2e"/>
+                        <!-- Impact burst -->
+                        <circle class="ball-dot" cx="380" cy="425" r="16" fill="none" stroke="#c8ff2e" stroke-width="1" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="120">0</span>
+                    <div class="stat-label">mph Tour Avg Driver Speed</div>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="1.4" data-decimal="1">0</span>
+                    <div class="stat-label">sec Average Swing Duration</div>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="23">0</span>
+                    <div class="stat-label">Muscles Engaged Per Swing</div>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="4">0</span>
+                    <div class="stat-label">Distinct Phases of Motion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SWING ANATOMY ===== -->
+    <section id="anatomy">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">Foundation</span>
+                <h2>Swing Anatomy</h2>
+                <p>A great swing starts before the club moves. These four fundamentals create the platform for everything that follows.</p>
+            </div>
+            <div class="anatomy-layout">
+                <div class="anatomy-left">
+                    <div class="anatomy-card reveal" data-part="hands">
+                        <span class="card-tag">01 / Grip</span>
+                        <h3>Neutral Hand Position</h3>
+                        <p>Place the club in the fingers, not the palm. Two to three knuckles visible on the lead hand. V-shapes formed by thumb and forefinger point toward the trail shoulder.</p>
+                    </div>
+                    <div class="anatomy-card reveal" data-part="feet">
+                        <span class="card-tag">02 / Stance</span>
+                        <h3>Athletic Base Width</h3>
+                        <p>Feet shoulder-width apart for irons, slightly wider for driver. Weight balanced between the balls and heels of both feet, with a slight knee flex.</p>
+                    </div>
+                </div>
+                <div class="anatomy-figure reveal">
+                    <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ground line -->
+                        <line x1="50" y1="460" x2="250" y2="460" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4"/>
+                        <!-- Head -->
+                        <circle class="figure-part" data-group="head" cx="150" cy="80" r="22" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Cap -->
+                        <ellipse cx="152" cy="65" rx="24" ry="5" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                        <!-- Spine (bent forward for address) -->
+                        <path class="figure-part" data-group="spine" d="M150,102 Q148,180 155,260 Q158,290 160,320" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Shoulders -->
+                        <line class="figure-part" data-group="spine" x1="110" y1="140" x2="190" y2="140" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Lead arm to club -->
+                        <polyline class="figure-part" data-group="hands" points="110,140 95,190 80,240 75,280" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Trail arm to club -->
+                        <polyline class="figure-part" data-group="hands" points="190,140 180,190 130,250 75,280" fill="none" stroke="#f0f0f5" stroke-width="2" opacity="0.6"/>
+                        <!-- Club shaft -->
+                        <line class="figure-part" data-group="hands" x1="75" y1="280" x2="55" y2="440" stroke="#c8ff2e" stroke-width="2" opacity="0.6"/>
+                        <!-- Club head -->
+                        <rect x="48" y="436" width="18" height="8" rx="2" fill="none" stroke="#c8ff2e" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Hips -->
+                        <line class="figure-part" data-group="feet" x1="130" y1="320" x2="180" y2="320" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Lead leg -->
+                        <polyline class="figure-part" data-group="feet" points="130,320 125,380 120,455" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Trail leg -->
+                        <polyline class="figure-part" data-group="feet" points="180,320 185,380 190,455" fill="none" stroke="#f0f0f5" stroke-width="2"/>
+                        <!-- Shoes -->
+                        <line class="figure-part" data-group="feet" x1="108" y1="455" x2="132" y2="455" stroke="#f0f0f5" stroke-width="3" stroke-linecap="round"/>
+                        <line class="figure-part" data-group="feet" x1="178" y1="455" x2="202" y2="455" stroke="#f0f0f5" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Knee dots -->
+                        <circle class="figure-part" data-group="feet" cx="125" cy="380" r="4" fill="#1e1e2e" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <circle class="figure-part" data-group="feet" cx="185" cy="380" r="4" fill="#1e1e2e" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <!-- Annotation dots -->
+                        <circle cx="75" cy="280" r="4" fill="#c8ff2e" opacity="0.5"/>
+                        <circle cx="155" cy="210" r="4" fill="#c8ff2e" opacity="0.5"/>
+                        <!-- Ball -->
+                        <circle cx="57" cy="452" r="5" fill="none" stroke="#8888a0" stroke-width="1" stroke-dasharray="2"/>
+                    </svg>
+                </div>
+                <div class="anatomy-right">
+                    <div class="anatomy-card reveal" data-part="spine">
+                        <span class="card-tag">03 / Posture</span>
+                        <h3>Spine Angle &amp; Knee Flex</h3>
+                        <p>Hinge from the hips, not the waist. Maintain a straight back with roughly 25-30 degrees of forward tilt. Soft knee flex, not a deep squat.</p>
+                    </div>
+                    <div class="anatomy-card reveal" data-part="alignment">
+                        <span class="card-tag">04 / Alignment</span>
+                        <h3>Parallel Left Setup</h3>
+                        <p>Feet, hips, and shoulders all align parallel to the target line. Think of standing on train tracks — your body on one rail, the ball on the other.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOUR PHASES ===== -->
+    <section id="phases">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">The Sequence</span>
+                <h2>Four Phases of Motion</h2>
+                <p>Every swing follows the same kinetic chain. Master each phase individually, then link them together.</p>
+            </div>
+        </div>
+        <div class="phases-scroll" id="phasesScroll">
+            <!-- Phase 1 -->
+            <div class="phase-panel">
+                <div class="phase-number">01</div>
+                <span class="overline">Phase One</span>
+                <h3>Setup &amp; Address</h3>
+                <div class="phase-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="40" r="12" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <path d="M100,52 Q99,90 102,130" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <line x1="78" y1="70" x2="122" y2="70" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="78,70 65,100 55,140" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="122,70 115,100 55,140" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="55" y1="140" x2="40" y2="190" stroke="#c8ff2e" stroke-width="1.5" opacity="0.5"/>
+                        <polyline points="95,130 88,165 82,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="110,130 118,165 125,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <ul class="phase-points">
+                    <li>Align feet, hips, and shoulders parallel to target</li>
+                    <li>Ball position varies by club (forward for driver, center for short irons)</li>
+                    <li>Grip pressure light — 4 out of 10</li>
+                    <li>Eyes on the back of the ball</li>
+                </ul>
+                <div class="phase-metric">
+                    <span class="metric-label">Spine Tilt</span>
+                    <span class="metric-value mono">25-30&deg;</span>
+                </div>
+            </div>
+            <!-- Phase 2 -->
+            <div class="phase-panel">
+                <div class="phase-number">02</div>
+                <span class="overline">Phase Two</span>
+                <h3>The Backswing</h3>
+                <div class="phase-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="105" cy="50" r="12" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <path d="M105,62 Q103,95 108,135" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <line x1="82" y1="80" x2="128" y2="78" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="128,78 145,55 155,25" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="82,80 100,60 155,25" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="155" y1="25" x2="170" y2="10" stroke="#c8ff2e" stroke-width="1.5" opacity="0.5"/>
+                        <polyline points="100,135 94,168 88,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="116,135 124,168 130,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <!-- Rotation arc -->
+                        <path d="M140,100 Q165,75 155,45" fill="none" stroke="#c8ff2e" stroke-width="1" stroke-dasharray="4" opacity="0.4"/>
+                    </svg>
+                </div>
+                <ul class="phase-points">
+                    <li>Initiate with shoulder turn, not hands</li>
+                    <li>Maintain left arm extension (not locked)</li>
+                    <li>Full shoulder turn: 90 degrees, hips 45 degrees</li>
+                    <li>Weight shifts to trail foot (60-70%)</li>
+                </ul>
+                <div class="phase-metric">
+                    <span class="metric-label">Shoulder Turn</span>
+                    <span class="metric-value mono">~90&deg;</span>
+                </div>
+            </div>
+            <!-- Phase 3 -->
+            <div class="phase-panel">
+                <div class="phase-number">03</div>
+                <span class="overline">Phase Three</span>
+                <h3>Downswing &amp; Impact</h3>
+                <div class="phase-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="45" r="12" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <path d="M100,57 Q98,90 103,130" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <line x1="76" y1="75" x2="124" y2="73" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="76,75 60,105 48,155" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="124,73 100,115 48,155" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="48" y1="155" x2="42" y2="180" stroke="#c8ff2e" stroke-width="2"/>
+                        <polyline points="96,130 88,165 82,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="110,130 118,165 125,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <!-- Impact burst -->
+                        <circle cx="42" cy="182" r="5" fill="#c8ff2e"/>
+                        <circle cx="42" cy="182" r="12" fill="none" stroke="#c8ff2e" stroke-width="1" opacity="0.3"/>
+                        <!-- Swing path arc -->
+                        <path d="M165,15 Q130,80 42,182" fill="none" stroke="#c8ff2e" stroke-width="1" stroke-dasharray="4" opacity="0.3"/>
+                    </svg>
+                </div>
+                <ul class="phase-points">
+                    <li>Sequence: hips lead, then torso, then arms, then club</li>
+                    <li>Hands lead the clubhead through impact</li>
+                    <li>Compress the ball — hit down on irons</li>
+                    <li>Maintain spine angle through the strike</li>
+                </ul>
+                <div class="phase-metric">
+                    <span class="metric-label">Hip Speed</span>
+                    <span class="metric-value mono">~720&deg;/s</span>
+                </div>
+            </div>
+            <!-- Phase 4 -->
+            <div class="phase-panel">
+                <div class="phase-number">04</div>
+                <span class="overline">Phase Four</span>
+                <h3>Follow-Through &amp; Finish</h3>
+                <div class="phase-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="110" cy="48" r="12" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <path d="M110,60 Q108,90 112,125" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <line x1="88" y1="78" x2="132" y2="76" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="132,76 120,55 95,25" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="88,78 105,55 95,25" fill="none" stroke="#f0f0f5" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="95" y1="25" x2="80" y2="15" stroke="#c8ff2e" stroke-width="1.5" opacity="0.5"/>
+                        <polyline points="104,125 96,160 90,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <polyline points="120,125 128,160 132,195" fill="none" stroke="#f0f0f5" stroke-width="1.5"/>
+                        <!-- Belt buckle to target indicator -->
+                        <path d="M112,125 L80,125" fill="none" stroke="#c8ff2e" stroke-width="1" stroke-dasharray="3" opacity="0.4"/>
+                        <polygon points="78,123 78,127 72,125" fill="#c8ff2e" opacity="0.4"/>
+                    </svg>
+                </div>
+                <ul class="phase-points">
+                    <li>Belt buckle faces the target at finish</li>
+                    <li>Weight fully transferred to lead foot (90%+)</li>
+                    <li>Balanced finish — hold for 3 seconds</li>
+                    <li>Club wraps around to behind the head</li>
+                </ul>
+                <div class="phase-metric">
+                    <span class="metric-label">Lead Foot Weight</span>
+                    <span class="metric-value mono">90%+</span>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="phases-progress">
+                <div class="phases-progress-bar" id="phasesBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COMMON FAULTS ===== -->
+    <section id="faults">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">Troubleshooting</span>
+                <h2>Common Faults &amp; Fixes</h2>
+                <p>Most swing problems share the same root causes. Identify the fault, apply the fix.</p>
+            </div>
+            <div class="faults-stack">
+                <!-- Fault 1 -->
+                <div class="fault-row reveal">
+                    <div class="fault-side">
+                        <span class="fault-tag">Fault</span>
+                        <h3>Over-the-Top</h3>
+                        <p>The club swings outside-in across the ball, producing a slice or weak pull. Usually caused by starting the downswing with the shoulders instead of the hips.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="80" y1="5" x2="80" y2="75" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3"/>
+                                <path d="M130,10 Q95,35 50,75" fill="none" stroke="#ff4d6a" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="80" cy="65" r="4" fill="#ff4d6a" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="fix-side">
+                        <span class="fix-tag">Fix</span>
+                        <h3>Inside-Out Path</h3>
+                        <p>Feel like you're swinging toward right field. Start the downswing by bumping your lead hip toward the target, letting the arms drop naturally.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="80" y1="5" x2="80" y2="75" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3"/>
+                                <path d="M50,70 Q75,40 95,10" fill="none" stroke="#c8ff2e" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="80" cy="40" r="4" fill="#c8ff2e" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fault 2 -->
+                <div class="fault-row reveal">
+                    <div class="fault-side">
+                        <span class="fault-tag">Fault</span>
+                        <h3>Early Extension</h3>
+                        <p>Hips thrust toward the ball during the downswing, losing your spine angle. Arms get trapped and the body stalls, causing blocks or hooks.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="100" y1="10" x2="100" y2="70" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3"/>
+                                <path d="M100,40 Q85,35 75,42 Q65,50 100,55" fill="none" stroke="#ff4d6a" stroke-width="2"/>
+                                <circle cx="75" cy="42" r="3" fill="#ff4d6a" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="fix-side">
+                        <span class="fix-tag">Fix</span>
+                        <h3>Rotate, Don't Thrust</h3>
+                        <p>Practice with your rear against a wall. Keep contact with the wall through impact. Your hips should rotate open, not slide forward.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="100" y1="10" x2="100" y2="70" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3"/>
+                                <path d="M100,30 Q110,40 100,50" fill="none" stroke="#c8ff2e" stroke-width="2"/>
+                                <path d="M105,40 L120,40" fill="none" stroke="#c8ff2e" stroke-width="1" stroke-dasharray="3" opacity="0.5"/>
+                                <polygon points="122,38 122,42 126,40" fill="#c8ff2e" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fault 3 -->
+                <div class="fault-row reveal">
+                    <div class="fault-side">
+                        <span class="fault-tag">Fault</span>
+                        <h3>Scooping at Impact</h3>
+                        <p>Trying to lift the ball by flipping the wrists upward at impact. This adds loft, reduces compression, and produces thin or fat shots.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="40" y1="30" x2="80" y2="55" stroke="#8888a0" stroke-width="1" stroke-dasharray="3"/>
+                                <path d="M80,55 Q90,45 95,35" fill="none" stroke="#ff4d6a" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="80" cy="60" r="4" fill="#ff4d6a" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="fix-side">
+                        <span class="fix-tag">Fix</span>
+                        <h3>Hands Ahead at Impact</h3>
+                        <p>Feel like your hands reach the ball before the clubhead does. The shaft should lean slightly toward the target at impact — let the loft do the lifting.</p>
+                        <div class="fault-visual">
+                            <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="40" y1="30" x2="80" y2="50" stroke="#8888a0" stroke-width="1" stroke-dasharray="3"/>
+                                <line x1="80" y1="50" x2="70" y2="65" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="70" cy="65" r="4" fill="#c8ff2e" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fault 4 -->
+                <div class="fault-row reveal">
+                    <div class="fault-side">
+                        <span class="fault-tag">Fault</span>
+                        <h3>Head Lifting Early</h3>
+                        <p>Looking up to see where the ball is going before impact. This pulls the body out of position, leading to topped shots and inconsistent contact.</p>
+                    </div>
+                    <div class="fix-side">
+                        <span class="fix-tag">Fix</span>
+                        <h3>Listen for the Strike</h3>
+                        <p>Keep your eyes on the ball position through impact. Listen for the sound of contact before looking up. Try counting "one" after impact before lifting your head.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRACTICE DRILLS ===== -->
+    <section id="drills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">Build Your Swing</span>
+                <h2>Practice Drills</h2>
+                <p>Deliberate practice over mindless repetition. Each drill targets a specific aspect of your swing.</p>
+            </div>
+        </div>
+        <div class="drills-scroll">
+            <div class="drill-card">
+                <div class="drill-number mono">01</div>
+                <h3>Alignment Stick Gate</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">alignment sticks</span>
+                    <span class="drill-tag">range</span>
+                </div>
+                <p>Place two sticks on the ground forming a gate just wider than your clubhead. Swing through the gate to train a consistent path.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond"></div>
+                        <div class="diamond"></div>
+                    </div>
+                    <span class="drill-time">10 min</span>
+                </div>
+            </div>
+            <div class="drill-card">
+                <div class="drill-number mono">02</div>
+                <h3>Half-Swing Tempo</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">any club</span>
+                    <span class="drill-tag">range</span>
+                </div>
+                <p>50% swings only. Focus entirely on smooth rhythm and solid contact. Forget distance — feel the tempo in your body.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond"></div>
+                        <div class="diamond"></div>
+                    </div>
+                    <span class="drill-time">15 min</span>
+                </div>
+            </div>
+            <div class="drill-card">
+                <div class="drill-number mono">03</div>
+                <h3>Towel Under Arms</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">towel</span>
+                    <span class="drill-tag">range / home</span>
+                </div>
+                <p>Tuck a towel under both armpits. Swing without dropping it. This trains the arm-body connection through the entire motion.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                        <div class="diamond"></div>
+                    </div>
+                    <span class="drill-time">10 min</span>
+                </div>
+            </div>
+            <div class="drill-card">
+                <div class="drill-number mono">04</div>
+                <h3>Impact Bag Strikes</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">impact bag</span>
+                    <span class="drill-tag">home / range</span>
+                </div>
+                <p>Strike a heavy bag to feel correct impact position. Hands ahead, flat lead wrist, shaft leaning forward. Build the feel.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                        <div class="diamond"></div>
+                    </div>
+                    <span class="drill-time">10 min</span>
+                </div>
+            </div>
+            <div class="drill-card">
+                <div class="drill-number mono">05</div>
+                <h3>Pause at the Top</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">any club</span>
+                    <span class="drill-tag">range</span>
+                </div>
+                <p>Full backswing, pause for two seconds at the top, then swing through. Eliminates rushing and builds awareness of position.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                    </div>
+                    <span class="drill-time">15 min</span>
+                </div>
+            </div>
+            <div class="drill-card">
+                <div class="drill-number mono">06</div>
+                <h3>Trail Hand Only</h3>
+                <div class="drill-tags">
+                    <span class="drill-tag">wedge</span>
+                    <span class="drill-tag">range</span>
+                </div>
+                <p>Swing with just your trail hand. Start small and gradually increase range. Builds proper swing plane and release feel.</p>
+                <div class="drill-meta">
+                    <div class="drill-difficulty">
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                        <div class="diamond filled"></div>
+                    </div>
+                    <span class="drill-time">10 min</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRO INSIGHTS ===== -->
+    <section id="insights">
+        <div class="container">
+            <div class="quote-mark">&ldquo;</div>
+            <div class="quote-wrapper">
+                <p class="quote-text" id="quoteText">"The golf swing is like a suitcase into which we are trying to pack one too many things."</p>
+                <p class="quote-attribution" id="quoteAttr">&mdash; John Updike</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card reveal">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#c8ff2e" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <circle cx="12" cy="12" r="2" fill="#c8ff2e"/>
+                        </svg>
+                    </div>
+                    <h3>Warm Up With Purpose</h3>
+                    <p>Start every session with dynamic stretches and half-swings. Spend your first 10 balls on feel, not distance. A cold body produces a stiff swing.</p>
+                </div>
+                <div class="tip-card reveal">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#c8ff2e" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <line x1="12" y1="5" x2="12" y2="7"/>
+                        </svg>
+                    </div>
+                    <h3>Film Your Swing</h3>
+                    <p>Set up your phone down-the-line and face-on. What you feel vs. what's real are often very different. Video doesn't lie — review after every session.</p>
+                </div>
+                <div class="tip-card reveal">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#c8ff2e" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L12 6"/>
+                            <path d="M12 18L12 22"/>
+                            <path d="M4.93 4.93L7.76 7.76"/>
+                            <path d="M16.24 16.24L19.07 19.07"/>
+                            <path d="M2 12L6 12"/>
+                            <path d="M18 12L22 12"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>One Focus Per Session</h3>
+                    <p>Pick one thing to work on per range visit. Trying to fix everything at once fixes nothing. Focused, deliberate repetition builds lasting change.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">KINETIC<span style="color:var(--accent)">.</span></div>
+            <p class="footer-tagline">Built for better golf.</p>
+            <p class="footer-copy">&copy; 2026 Kinetic. An educational resource for golfers.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-triggered reveals
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Nav scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // Mobile nav toggle
+        const toggle = document.querySelector('.nav-toggle');
+        const links = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => links.classList.toggle('open'));
+        links.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => links.classList.remove('open'));
+        });
+
+        // Stats counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseFloat(el.dataset.target);
+                    const decimal = parseInt(el.dataset.decimal) || 0;
+                    const duration = 1500;
+                    const start = performance.now();
+                    const animate = (now) => {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = (target * eased).toFixed(decimal);
+                        if (progress < 1) requestAnimationFrame(animate);
+                        else el.textContent = target.toFixed(decimal).replace(/\.0$/, '');
+                    };
+                    requestAnimationFrame(animate);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        // Phases scroll progress bar
+        const phasesScroll = document.getElementById('phasesScroll');
+        const phasesBar = document.getElementById('phasesBar');
+        if (phasesScroll && phasesBar) {
+            phasesScroll.addEventListener('scroll', () => {
+                const max = phasesScroll.scrollWidth - phasesScroll.clientWidth;
+                const pct = max > 0 ? (phasesScroll.scrollLeft / max) * 100 : 0;
+                phasesBar.style.width = Math.max(25, pct) + '%';
+            }, { passive: true });
+        }
+
+        // Anatomy card hover interaction
+        document.querySelectorAll('.anatomy-card').forEach(card => {
+            const part = card.dataset.part;
+            card.addEventListener('mouseenter', () => {
+                document.querySelectorAll(`.figure-part[data-group="${part}"]`).forEach(el => {
+                    el.classList.add('highlight');
+                });
+                card.classList.add('active');
+            });
+            card.addEventListener('mouseleave', () => {
+                document.querySelectorAll(`.figure-part[data-group="${part}"]`).forEach(el => {
+                    el.classList.remove('highlight');
+                });
+                card.classList.remove('active');
+            });
+        });
+
+        // Quote rotation
+        const quotes = [
+            { text: '"The golf swing is like a suitcase into which we are trying to pack one too many things."', author: 'John Updike' },
+            { text: '"Swing easy, hit hard. The secret is in the sequence, not the strength."', author: 'Classic Golf Wisdom' },
+            { text: '"The most important shot in golf is the next one."', author: 'Ben Hogan' },
+            { text: '"Nobody ever swung a club too slowly."', author: 'Bobby Jones' }
+        ];
+        let quoteIndex = 0;
+        const quoteText = document.getElementById('quoteText');
+        const quoteAttr = document.getElementById('quoteAttr');
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteText.style.opacity = '0';
+            quoteAttr.style.opacity = '0';
+            setTimeout(() => {
+                quoteText.textContent = quotes[quoteIndex].text;
+                quoteAttr.innerHTML = '&mdash; ' + quotes[quoteIndex].author;
+                quoteText.style.opacity = '1';
+                quoteAttr.style.opacity = '1';
+            }, 500);
+        }, 5000);
+    </script>
+
+</body>
+</html>
